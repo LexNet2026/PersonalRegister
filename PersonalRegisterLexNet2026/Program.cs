@@ -18,14 +18,26 @@ namespace PersonalRegisterLexNet2026
                     case "1":
                         break;
                     case "2":
+                        PrintEmployees(); 
                         break;
                     case "Q":
+                        Environment.Exit(0); 
                         break; 
                     default:
                         break;
                 }
             }
             while (true);
+        }
+
+        private static void PrintEmployees()
+        {
+            List<Employee> employees = _payroll.GetEmployees();
+
+            foreach (Employee employee in employees)
+            {
+                Console.WriteLine($"Name: {employee.Name} Salary: {employee.Salary}");
+            }
         }
 
         private static void ShowMainMenu()

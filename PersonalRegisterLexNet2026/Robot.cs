@@ -36,6 +36,10 @@
 
         public int Salary { get; }
 
+        //Statisk innebär att det är den del av objektet snarare än instanser av objektet, vilket innebär att den kommer ha samma värde i hela applikationen
+        //Kallas med Robot.Nr(objektet) snarare än r.Nr(instansen)
+        public static int Nr { get; set; }
+
 
         //Konstruktor
         //Snippet ctor
@@ -44,7 +48,8 @@
         {
             _name = name;
             Age = age;
-            Salary = salary; 
+            Salary = salary;
+            Nr++; 
         }
         //Metoder
         //För att hämta och sätta värden av privata fält i detta fallet

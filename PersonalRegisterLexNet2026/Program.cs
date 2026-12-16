@@ -5,7 +5,9 @@ namespace PersonalRegisterLexNet2026
     {
         static void Main(string[] args)
         {
-         
+            //Employee emp = new Employee("Kalle", 25000);
+
+
         }
     }
 }

@@ -1,10 +1,12 @@
-﻿using PersonalRegisterLexNet2026.Helpers;
+﻿using PersonalRegisterLexNet2026.Abstractions;
+using PersonalRegisterLexNet2026.Helpers;
 
 namespace PersonalRegisterLexNet2026
 {
     internal class Program
     {
         private static Payroll _payroll = new Payroll();
+        private static ConsoleUI _ui = new(); 
         static void Main(string[] args)
         {
             SeedData();
@@ -13,7 +15,7 @@ namespace PersonalRegisterLexNet2026
             {
                 ShowMainMenu();
 
-                string input = Console.ReadLine() ?? string.Empty;
+                string input = _ui.GetInput();
                 switch (input)
                 {
                     case MenuHelpers.Add:
@@ -46,13 +48,13 @@ namespace PersonalRegisterLexNet2026
 
             foreach (Employee employee in employees)
             {
-                Console.WriteLine(employee);
+                _ui.Print(employee.ToString());
             }
         }
 
         private static void ShowMainMenu()
         {
-            Console.WriteLine($"{MenuHelpers.Add}.Add{Environment.NewLine}" +
+            _ui.Print($"{MenuHelpers.Add}.Add{Environment.NewLine}" +
                 $"{MenuHelpers.Print}.Print{Environment.NewLine}" +
                 $"{MenuHelpers.Quit}.Exit");
         }

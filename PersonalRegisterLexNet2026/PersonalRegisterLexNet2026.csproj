@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PersonalRegisterLexNet2026.Abstractions\PersonalRegisterLexNet2026.Abstractions.csproj" />
     <ProjectReference Include="..\PersonalRegisterLexNet2026.Helpers\PersonalRegisterLexNet2026.Helpers.csproj" />
   </ItemGroup>
 

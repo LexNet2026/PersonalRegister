@@ -9,6 +9,18 @@ namespace PersonalRegisterLexNet2026
         public string Name { get; set; }
         public uint Salary { get; set; }
 
+        public SalaryLevel SalaryLevel => Salary < 25000 ? SalaryLevel.Junior : SalaryLevel.Senior;
+        //public SalaryLevel SalaryLevel
+        //{
+        //    get
+        //    {
+        //        if (Salary < 25000)
+        //            return SalaryLevel.Junior;
+        //        else
+        //            return SalaryLevel.Senior; 
+        //    }
+        //}
+
         public Employee(string name, uint salary)
         {
             Name = name;
@@ -17,7 +29,7 @@ namespace PersonalRegisterLexNet2026
 
         public override string ToString()
         {
-            return $"Name: {Name} Salary: {Salary}";
+            return $"Name: {Name} Salary: {Salary} Salary level: {SalaryLevel}";
         }
     }
 }

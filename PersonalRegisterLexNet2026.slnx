@@ -2,4 +2,5 @@
   <Project Path="PersonalRegisterLexNet2026.Abstractions/PersonalRegisterLexNet2026.Abstractions.csproj" Id="8cd7fa06-1d1b-47ed-b95d-ae447ae2a4e8" />
   <Project Path="PersonalRegisterLexNet2026.Helpers/PersonalRegisterLexNet2026.Helpers.csproj" Id="4f6c232c-01c2-4fb8-89da-444ba7a55dba" />
   <Project Path="PersonalRegisterLexNet2026/PersonalRegisterLexNet2026.csproj" />
+  <Project Path="PersonalRegisterLexNet2026Tests/PersonalRegisterLexNet2026Tests.csproj" Id="276b948c-d20a-4744-a581-f3d7529d16df" />
 </Solution>

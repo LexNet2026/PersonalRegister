@@ -23,10 +23,9 @@ namespace PersonalRegisterLexNet2026
             _employees.Add(emp); 
         }
 
-        public List<Employee> GetEmployees()
-        {
-            //ToDo: Fix this, not a good way to do it. 
-            return _employees; 
+        public IReadOnlyList<Employee> GetEmployees()
+        {            
+            return _employees.AsReadOnly(); 
         }
 
     }

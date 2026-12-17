@@ -11,7 +11,7 @@ namespace PersonalRegisterLexNet2026
             Employee emp = new Employee("Kalle", 35000);
             payroll.AddEmployee(emp);
 
-            List<Employee> employees = payroll.GetEmployees();
+            var employees = payroll.GetEmployees();
 
             foreach (Employee employee in employees)
             {
@@ -19,9 +19,9 @@ namespace PersonalRegisterLexNet2026
             }
 
             //employees = null!;            
-            employees[0].Name = "Anna"; 
+            //employees[0].Name = "Anna"; 
 
-            List<Employee> employees2 = payroll.GetEmployees();
+            IEnumerable<Employee> employees2 = payroll.GetEmployees();
 
             foreach (Employee employee in employees2)
             {
@@ -56,7 +56,7 @@ namespace PersonalRegisterLexNet2026
 
         private static void PrintEmployees()
         {
-            List<Employee> employees = _payroll.GetEmployees();
+            var employees = _payroll.GetEmployees();
 
             foreach (Employee employee in employees)
             {

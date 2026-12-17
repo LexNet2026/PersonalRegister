@@ -6,6 +6,30 @@ namespace PersonalRegisterLexNet2026
         private static Payroll _payroll = new Payroll();
         static void Main(string[] args)
         {
+
+            Payroll payroll = new Payroll();
+            Employee emp = new Employee("Kalle", 35000);
+            payroll.AddEmployee(emp);
+
+            List<Employee> employees = payroll.GetEmployees();
+
+            foreach (Employee employee in employees)
+            {
+                Console.WriteLine($"Name: {employee.Name} Salary: {employee.Salary}");
+            }
+
+            //employees = null!;            
+            employees[0].Name = "Anna"; 
+
+            List<Employee> employees2 = payroll.GetEmployees();
+
+            foreach (Employee employee in employees2)
+            {
+                Console.WriteLine($"Name: {employee.Name} Salary: {employee.Salary}");
+            }
+
+
+
             SeedData();
 
             do

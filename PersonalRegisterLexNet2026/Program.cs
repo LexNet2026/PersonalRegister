@@ -1,4 +1,5 @@
-﻿
+﻿using PersonalRegisterLexNet2026.Helpers;
+
 namespace PersonalRegisterLexNet2026
 {
     internal class Program
@@ -16,13 +17,14 @@ namespace PersonalRegisterLexNet2026
                 switch (input)
                 {
                     case "1":
+                        AddEmployee();
                         break;
                     case "2":
-                        PrintEmployees(); 
+                        PrintEmployees();
                         break;
                     case "Q":
-                        Environment.Exit(0); 
-                        break; 
+                        Environment.Exit(0);
+                        break;
                     default:
                         break;
                 }
@@ -30,9 +32,16 @@ namespace PersonalRegisterLexNet2026
             while (true);
         }
 
+        private static void AddEmployee()
+        {
+            string name = Util.AskForString("Name");
+
+            _payroll.AddEmployee(name, 10); 
+        }
+
         private static void PrintEmployees()
         {
-            var employees = _payroll.GetEmployees();            
+            var employees = _payroll.GetEmployees();
 
             foreach (Employee employee in employees)
             {

@@ -19,7 +19,25 @@
             }
             while (!success);
 
-            return answer; 
+            return answer;
+        }
+
+        public static uint AskForUInt(string prompt)
+        {
+            do
+            {
+                string input = AskForString(prompt);
+
+                if (uint.TryParse(input, out uint result))
+                {
+                    return result; 
+                }
+                else
+                {
+                    Console.WriteLine($"Not a valid {prompt}");
+                }
+            }
+            while (true);
         }
     }
 }

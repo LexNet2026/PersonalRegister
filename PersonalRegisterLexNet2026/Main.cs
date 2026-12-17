@@ -45,8 +45,8 @@ namespace PersonalRegisterLexNet2026
         }
         private void AddEmployee()
         {
-            string name = Util.AskForString("Name");
-            uint salary = Util.AskForUInt("Salary");
+            string name = Util.AskForString("Name", _ui);
+            uint salary = Util.AskForUInt("Salary", _ui);
 
             _payroll.AddEmployee(name, salary);
         }

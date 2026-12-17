@@ -1,18 +1,21 @@
-﻿namespace PersonalRegisterLexNet2026.Helpers
+﻿using PersonalRegisterLexNet2026.Abstractions;
+using System.Runtime.InteropServices.Marshalling;
+
+namespace PersonalRegisterLexNet2026.Helpers
 {
     public static class Util
     {
-        public static string AskForString(string prompt)
+        public static string AskForString(string prompt, IUI ui)
         {
             string answer;
             bool success = false;
             do
             {
-                Console.Write($"{prompt}: ");
-                answer = Console.ReadLine()!;
+                ui.Print($"{prompt}: ");
+                answer = ui.GetInput();
 
                 if (string.IsNullOrWhiteSpace(answer))
-                    Console.WriteLine($"You must enter a valid {prompt}");
+                    ui.Print($"You must enter a valid {prompt}");
                 else
                     success = true;
 
@@ -22,11 +25,11 @@
             return answer;
         }
 
-        public static uint AskForUInt(string prompt)
+        public static uint AskForUInt(string prompt, IUI ui)
         {
             do
             {
-                string input = AskForString(prompt);
+                string input = AskForString(prompt, ui);
 
                 if (uint.TryParse(input, out uint result))
                 {
@@ -34,7 +37,7 @@
                 }
                 else
                 {
-                    Console.WriteLine($"Not a valid {prompt}");
+                    ui.Print($"Not a valid {prompt}");
                 }
             }
             while (true);

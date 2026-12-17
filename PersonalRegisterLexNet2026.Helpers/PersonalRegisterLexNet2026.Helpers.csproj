@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PersonalRegisterLexNet2026.Abstractions\PersonalRegisterLexNet2026.Abstractions.csproj" />
+  </ItemGroup>
+
 </Project>

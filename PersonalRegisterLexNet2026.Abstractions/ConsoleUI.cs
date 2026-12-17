@@ -1,6 +1,6 @@
 ﻿namespace PersonalRegisterLexNet2026.Abstractions
 {
-    public class ConsoleUI
+    public class ConsoleUI : IUI
     {
         public void Print(string message)
         {
